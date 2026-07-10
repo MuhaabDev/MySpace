@@ -1,0 +1,22 @@
+# Maven
+target/
+pom.xml.tag
+pom.releaseBackup
+*.jar
+*.war
+*.ear
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Data (keep local; do not commit to repo)
+data/
+
+# OS
+.DS_Store
+Thumbs.db
