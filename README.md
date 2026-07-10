@@ -62,9 +62,6 @@ com.utils
 ├── filesIO/          # Generic read/write helpers for serialized data
 └── gui/              # All JavaFX screens (WelcomeMenu, MainMenu, ChatGui, Fyp, ...)
 ```
-
-> Note: the package names are `com.mySpace.*` and `com.utils.*`, but this repo currently ships the sources directly under `mySpace/` and `utils/` rather than the standard Maven `src/main/java/com/...` layout. See the **Repository Organization** notes below if you're restructuring this for publishing.
-
 ## Running It
 
 **Requirements:** JDK 8 (JavaFX ships with it, no separate install needed).
@@ -89,53 +86,3 @@ This was a group project built during my sophomore year at university, with a te
 - Working with Java serialization for lightweight persistence without a database
 - Coordinating shared model classes (`User`, `Post`) across five people working on different features in parallel, and dealing with the merge conflicts and interface mismatches that come with that
 - Building a JavaFX UI on top of a plain OOP domain layer
-
-## Screenshots
-
-<!-- Add screenshots here, e.g.: -->
-<!-- ![Welcome screen](docs/screenshots/welcome.png) -->
-<!-- ![Feed](docs/screenshots/fyp.png) -->
-<!-- ![Chat](docs/screenshots/chat.png) -->
-
-## License
-
-This project was built for educational purposes as part of a university course. No formal license has been applied — feel free to read through the code, but treat it as a coursework reference rather than production-ready software.
-
----
-
-## Notes for Publishing This Repo
-
-*(Not part of the README above — practical suggestions for cleaning this up before pushing to GitHub.)*
-
-### Suggested repo description (GitHub "About")
-> Java/JavaFX social platform (posts, chat, communities) — university OOP project
-
-### Suggested repo name
-`my-space` is fine and matches the actual package/project name — no need to rename it. If you want something a bit more descriptive on GitHub: `myspace-javafx` or `my-space-social-app`.
-
-### Suggested topics/tags
-`java`, `javafx`, `oop`, `design-patterns`, `singleton-pattern`, `factory-pattern`, `maven`, `desktop-application`, `social-media-app`, `university-project`, `serialization`, `trie`
-
-### Folder structure fix before publishing
-The sources in this zip sit directly under `mySpace/` and `utils/`, but the package declarations are `com.mySpace.*` and `com.utils.*`. For Maven (and IntelliJ) to build this correctly as a normal repo, move things into:
-
-```
-src/main/java/com/mySpace/...
-src/main/java/com/utils/...
-```
-
-so the folder structure matches the package structure. Right now it only "works" because it was being run inside an IDE module that pointed at these folders directly.
-
-### Screenshots
-Create a `docs/screenshots/` folder and drop a few PNGs there (welcome screen, feed, a chat window, a community page). Reference them with relative paths in the README as shown in the placeholder comments above.
-
-### UML diagrams
-I didn't find any UML diagrams in the project files. If you have class diagrams from the course submission, add them under `docs/diagrams/` and link them from the README — worth including since the project leans heavily on a handful of design patterns, and a diagram makes the Factory/Strategy/Singleton relationships much easier to follow than prose.
-
-### Documentation
-There's no separate `/docs` folder currently, just the README. Given the size of the project, the current single README is enough — I wouldn't split it into a wiki unless you want to write a more detailed design-patterns writeup separately.
-
-### Files to remove before publishing
-- `My-Space.iml` — IntelliJ module file, already covered by `.gitignore` but it's sitting in the zip; don't commit it
-- Anything under `data/`, `out/`, or `target/` if it ever gets generated locally — already in `.gitignore`, just double-check none of it got committed before the ignore was added
-- No compiled `.class` or `.jar` files were found in the upload, so nothing to clean up there
